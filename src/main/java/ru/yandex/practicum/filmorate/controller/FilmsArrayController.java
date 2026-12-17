@@ -3,26 +3,36 @@ package ru.yandex.practicum.filmorate.controller;
 import lombok.Getter;
 import ru.yandex.practicum.filmorate.model.Film;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 @Getter
 public class FilmsArrayController {
     @Getter
-    static List<Film> filmsList;
+    static Map<Long, Film> filmsList;
 
     public FilmsArrayController() {
-        filmsList = new ArrayList<>();
+        filmsList = new HashMap<>();
     }
 
-    public static int nextId() {
-        return filmsList.stream()
-                .mapToInt(film -> film.getId())
+
+    public static Long nextId() {
+        return filmsList.keySet().stream()
+                .mapToLong(id -> id)
                 .max()
-                .orElse(0);
+                .orElse(0) + 1;
     }
 
     public static void add(Film film) {
-        filmsList.add(film);
+        filmsList.put(film.getId(), film);
+    }
+
+    public static boolean replace(Long id, Film film) {
+        if (!filmsList.containsKey(id)) {
+            return false;
+        }
+
+        filmsList.replace(id, film);
+        return true;
     }
 }

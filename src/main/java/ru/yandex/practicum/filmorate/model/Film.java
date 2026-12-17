@@ -17,7 +17,7 @@ import java.time.LocalDate;
 @Setter
 public class Film {
     @NotNull
-    private final int id;
+    private final Long id;
     @NotBlank
     private final String name;
     private final String description;
