@@ -1,6 +1,6 @@
 package ru.yandex.practicum.filmorate.exception;
 
-public class ValidationLocalDateException extends RuntimeException {
+public class ValidationLocalDateException extends ValidationException {
     public ValidationLocalDateException(String message) {
         super(message);
     }

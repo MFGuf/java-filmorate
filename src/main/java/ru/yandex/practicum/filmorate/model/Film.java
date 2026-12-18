@@ -2,27 +2,29 @@ package ru.yandex.practicum.filmorate.model;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.NoArgsConstructor;
 
-import java.time.Duration;
 import java.time.LocalDate;
 
 /**
  * Film.
  */
 @Data
-@Getter
-@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class Film {
-    @NotNull
-    private final Long id;
+    private Long id;
+
     @NotBlank
-    private final String name;
-    private final String description;
+    private String name;
+
+    private String description;
+
     @NotNull
-    private final LocalDate releaseDate;
+    private LocalDate releaseDate;
+
     @NotNull
-    private final Duration duration;
+    private Long duration;
 }
