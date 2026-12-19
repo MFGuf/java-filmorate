@@ -69,6 +69,12 @@ class UserControllerTest {
 
     @Test
     void updateUserReturnsUpdatedFields() throws Exception {
+        mockMvc.perform(post("/users")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                user("dolore", "Nick Name", "mail@mail.ru", "1946-08-20"))))
+                .andExpect(status().isOk());
+
         Map<String, Object> updated = user("doloreUpdate", "est adipisicing", "mail@yandex.ru", "1976-09-20");
         updated.put("id", 1);
 

@@ -58,6 +58,12 @@ class FilmControllerTest {
 
     @Test
     void updateFilmReturnsUpdatedFields() throws Exception {
+        mockMvc.perform(post("/films")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(
+                                film("Film", "Description", "1967-03-25", 100))))
+                .andExpect(status().isOk());
+
         Map<String, Object> updated = film("Film Updated", "New description", "1989-04-17", 190);
         updated.put("id", 1);
 
