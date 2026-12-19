@@ -1,6 +1,7 @@
 package ru.yandex.practicum.filmorate.controller;
 
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -12,6 +13,7 @@ import ru.yandex.practicum.filmorate.service.FilmService;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/films")
 public class FilmController {
@@ -23,16 +25,21 @@ public class FilmController {
 
     @GetMapping
     public List<Film> getFilms() {
+        log.info("Запрос списка фильмов");
         return service.getAll();
     }
 
     @PostMapping
     public Film createFilm(@Valid @RequestBody Film film) {
-        return service.create(film);
+        Film created = service.create(film);
+        log.info("Создан фильм: {}", created);
+        return created;
     }
 
     @PutMapping
     public Film updateFilm(@Valid @RequestBody Film film) {
-        return service.update(film);
+        Film updated = service.update(film);
+        log.info("Обновлён фильм: {}", updated);
+        return updated;
     }
 }
